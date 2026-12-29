@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 150" role="img" aria-labelledby="title">
+  <title id="title">A pair of decorated wedding elephants</title>
+  <defs>
+    <linearGradient id="cloth" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#f7e9c9"/>
+      <stop offset="1" stop-color="#d8ae5f"/>
+    </linearGradient>
+    <g id="elephant">
+      <path d="M22 78c0-34 25-57 63-57 32 0 52 14 61 39l22 10c13 6 20 19 17 34l-4 16h-13l-2-26-12-5-4 31h-15l-1-32H91l-4 32H72l-1-32H48l-4 32H29l3-40c-7-5-10-12-10-22z" fill="#fff0d4" stroke="#a97732" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M137 55c20-5 39 5 45 21 5 13 0 22-8 30-5 5-6 13-4 20 2 7-3 13-10 12-10-1-15-9-13-19l4-16-19-7z" fill="#fff0d4" stroke="#a97732" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M143 91c9 5 16 7 26 6M150 103c7 4 12 5 18 5" fill="none" stroke="#a97732" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M61 27c-21 1-30 20-20 38 8 14 20 13 29 4-8-12-7-28-9-42z" fill="#f3d9a8" stroke="#a97732" stroke-width="2.5"/>
+      <path d="M34 70 53 53l31 7 18 35H41z" fill="url(#cloth)" stroke="#a97732" stroke-width="2"/>
+      <path d="M45 70h52M53 82h47M67 60v34M82 61l7 31" fill="none" stroke="#b17a2e" stroke-width="2"/>
+      <path d="M45 97h55" stroke="#8e4f35" stroke-width="5"/>
+      <path d="M47 22c8-10 23-10 31 0l-4 10H51z" fill="#d8ae5f" stroke="#a97732" stroke-width="2"/>
+      <circle cx="148" cy="72" r="3.3" fill="#4a1725"/>
+      <path d="m176 91 8 3-6 4" fill="none" stroke="#fff9eb" stroke-width="3" stroke-linecap="round"/>
+      <path d="M34 46 20 40M24 43l-9-9" fill="none" stroke="#a97732" stroke-width="2"/>
+      <g fill="#9b5638">
+        <circle cx="52" cy="66" r="2.3"/><circle cx="68" cy="73" r="2.3"/><circle cx="83" cy="66" r="2.3"/>
+        <circle cx="59" cy="88" r="2.3"/><circle cx="78" cy="87" r="2.3"/>
+      </g>
+    </g>
+  </defs>
+  <g transform="translate(5 8) scale(.99)">
+    <use href="#elephant"/>
+  </g>
+  <g transform="translate(415 8) scale(-.99 .99)">
+    <use href="#elephant"/>
+  </g>
+  <path d="M194 127c13-11 20-11 32 0M204 136h12" fill="none" stroke="#b28b4f" stroke-width="3" stroke-linecap="round"/>
+</svg>
