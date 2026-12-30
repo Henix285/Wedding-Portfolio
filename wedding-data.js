@@ -13,7 +13,7 @@ window.WEDDING = {
       side: "bride",
       parents: ["Shri Anil Kumar", "Late Smt. Mamta Gupta"],
       elders: ["Late Shri Rajan Lal Gupta", "Late Smt. Chandrakala Gupta"],
-      home: "New Colony, Bus Stand, Dholpur (Rajasthan)"
+      home: "56 MIG SHAHEED NAGAR, AGRA – 282001, Uttar Pradesh"
     },
     {
       side: "groom",
