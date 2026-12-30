@@ -1216,12 +1216,14 @@ html[lang="en"] .hero-names span:first-child, html[lang="en"] .hero-names span:l
 .palace-names {
   position: relative;
   z-index: 7;
+  width: min(92%, 650px);
   margin: 10px 0 0;
   color: var(--paper);
   font-family: var(--serif);
   font-size: clamp(2.1rem, 5vw, 4.1rem);
   font-weight: 400;
   letter-spacing: .04em;
+  text-align: center;
 }
 .palace-names i { color: var(--gold-light); font-size: .62em; }
 .palace-date {
@@ -1513,8 +1515,90 @@ html[lang="en"] .hero-names span:first-child, html[lang="en"] .hero-names span:l
   .lightbox-frame img { height: min(72svh, 650px); }
   .lightbox-close, .lightbox-step { width: 34px; height: 34px; }
 }
+@media (max-width: 400px) {
+  .palace-names {
+    width: 92%;
+  }
+  .cover-crest {
+    width: min(92vw, 620px);
+    max-width: 100%;
+    flex-shrink: 0;
+  }
+  .countdown {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .count-separator { display: none; }
+  .count-unit { min-width: 0; }
+  .count-unit strong { font-size: clamp(2.1rem, 10vw, 3.7rem); }
+}
 @media (prefers-reduced-motion: reduce) {
   .cover-crest, .open-button { transition: none; }
   .open-button .button-arrow { animation: none; }
   .opening-garland *, .opening-particles * { animation: none; }
+}
+
+@media (min-width: 2200px) {
+  body { font-size: 18px; }
+  .section-shell {
+    padding-inline: max(7vw, calc((100vw - 1800px) / 2));
+  }
+  .site-header {
+    padding-inline: max(7vw, calc((100vw - 1800px) / 2));
+  }
+  .hero {
+    min-height: 900px;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+  .hero-art { min-height: 700px; }
+  .hero-photo-frame {
+    width: min(100%, 520px);
+    height: 620px;
+  }
+  .hero-copy { max-width: 650px; }
+  .hero-names { font-size: clamp(8.5rem, 7vw, 12rem); }
+  .section-heading h2,
+  .intro-heading h2,
+  .countdown-content h2,
+  .venue-copy h2,
+  .film-copy h2,
+  .rsvp-heading h2 {
+    font-size: clamp(4.1rem, 4vw, 6rem);
+  }
+  .intro-grid { gap: 8vw; }
+  .intro-copy { max-width: 760px; }
+  .family-grid,
+  .event-list,
+  .gallery-grid {
+    max-width: 1800px;
+  }
+  .family-grid { gap: 42px; }
+  .event-list { gap: 34px; }
+  .event-visual { height: 520px; }
+  .gallery-grid { gap: 48px; }
+  .venue {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+  .venue-copy { max-width: 650px; }
+  .venue-art img { width: min(100%, 720px); height: 720px; }
+  .rsvp-confirmation { max-width: 1800px; }
+  .closing { min-height: 460px; }
+  .closing-names { font-size: clamp(5rem, 6vw, 7.5rem); }
+  .site-footer {
+    padding-inline: max(7vw, calc((100vw - 1800px) / 2));
+  }
+  .palace-logo-stage { width: min(25vw, 340px); }
+  .palace-ganesha { width: clamp(235px, 19vw, 360px); }
+  .palace-names { font-size: clamp(4.1rem, 5vw, 6.5rem); }
+  .palace-enter { min-height: 60px; font-size: .82rem; }
+  .opening-shell { width: min(100%, 1100px); }
+  .opening-ganesha { width: clamp(150px, 14vw, 240px); }
+  .cover-crest { width: min(92vw, 900px); }
+  .opening h1 { font-size: clamp(4.7rem, 6vw, 7rem); }
+  .cover-date { font-size: 1.1rem; }
 }
