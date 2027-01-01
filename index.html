@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#4a1725">
+    <meta name="theme-color" content="#650D19">
     <meta name="description" content="You are warmly invited to Shivani and Shubham's wedding. Monday, 25 January 2027 at Chowdhary Garden, Agra. शुभ विवाह">
     <meta property="og:title" content="Shivani & Shubham — Wedding Invitation">
     <meta property="og:description" content="Monday, 25 January 2027 · Chowdhary Garden, Agra · शुभ विवाह">
@@ -11,9 +11,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=2">
-    <script src="wedding-data.js" defer></script>
-    <script src="app.js" defer></script>
+    <link rel="stylesheet" href="styles.css?v=17">
+    <script src="wedding-data.js?v=2" defer></script>
+    <script src="app.js?v=9" defer></script>
   </head>
   <body>
     <div class="royal-loader" id="royal-loader" aria-label="Loading wedding invitation">
@@ -108,7 +108,34 @@
         <div class="hero-bottom-note" aria-hidden="true"><span>SHIVANI</span><i>✦</i><span>SHUBHAM</span></div>
       </section>
 
-      <section class="intro section-shell section-light" id="story">
+      <section class="love-story section-shell" id="story">
+        <div class="love-story-art reveal">
+          <span class="love-story-arch" aria-hidden="true"></span>
+          <img class="love-story-photo" src="media/360_F_1700667284_tElGJryH3HZgY2QPG0NxNnXz8i5R6Kwo.webp" alt="Lord Ganesha seated among flowers and lights" loading="lazy" decoding="async">
+          <span class="love-story-flower love-story-flower-left" aria-hidden="true">❦</span>
+          <span class="love-story-flower love-story-flower-right" aria-hidden="true">❦</span>
+        </div>
+
+        <div class="love-story-copy reveal">
+          <span class="love-story-ornament" aria-hidden="true">✦</span>
+          <h2>Our Love Story</h2>
+          <p>It all started with a simple conversation, and turned into a beautiful journey of love, laughter and dreams. From being friends to life partners, every moment with you has been so special. And now, we can't wait to start this new chapter together.</p>
+          <a class="love-story-button" href="#couple">
+            <span>Read More</span><span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="love-story-illustration reveal" aria-hidden="true">
+          <span class="story-palace-sun"></span>
+          <span class="story-palace-dome story-palace-dome-left"></span>
+          <span class="story-palace-dome story-palace-dome-right"></span>
+          <span class="story-couple person-left"></span>
+          <span class="story-couple person-right"></span>
+          <span class="story-palace-base"></span>
+        </div>
+      </section>
+
+      <section class="intro section-shell section-light">
         <div class="section-kicker reveal"><span class="kicker-number">01</span><span>A joyful union · मंगल मिलन</span></div>
         <div class="intro-grid reveal">
           <div class="intro-heading">
@@ -134,9 +161,10 @@
         <div class="family-grid" id="family-grid"></div>
       </section>
 
-      <section class="countdown-section section-shell">
+      <section class="countdown-section section-shell reveal">
         <div class="countdown-backdrop" aria-hidden="true"><span>शुभ</span></div>
-        <div class="countdown-content reveal">
+        <div class="countdown-flower-burst" id="countdown-flower-burst" aria-hidden="true"></div>
+        <div class="countdown-content">
           <p class="eyebrow">Until the wedding · शुभ विवाह तक</p>
           <h2>The celebration is near</h2>
           <div class="countdown" id="countdown" aria-live="polite">
@@ -190,19 +218,20 @@
           <p class="gallery-intro">Portraits of the bride and groom, shared with love.</p>
           <span class="heading-flourish" aria-hidden="true">✦　❧　✦</span>
         </div>
-        <div class="gallery-grid">
-          <figure class="gallery-art reveal">
-            <button class="gallery-photo" type="button" data-lightbox="0" aria-label="View the couple's pink portrait">
-              <img src="media/couple-rose-portrait.png" alt="Bride in a pink lehenga beside the groom in a cream sherwani" loading="lazy" decoding="async">
-            </button>
-            <figcaption><span>01</span> A rosy beginning</figcaption>
-          </figure>
-          <figure class="gallery-art reveal">
-            <button class="gallery-photo" type="button" data-lightbox="1" aria-label="View the couple wearing flower garlands">
-              <img src="pic.png"The couple in traditional wedding clothes and flower garlands" loading="lazy" decoding="async">
-            </button>
-            <figcaption><span>02</span> Garlands and blessings</figcaption>
-          </figure>
+        <div class="gallery-carousel reveal" id="gallery-carousel" role="region" aria-roledescription="carousel" aria-label="Couple photo slideshow">
+          <button class="gallery-photo" type="button" data-gallery-lightbox aria-label="Open this couple portrait">
+            <img id="gallery-image" src="media/couple-rose-portrait.png" alt="Bride in a pink lehenga beside the groom in a cream sherwani" loading="lazy" decoding="async">
+          </button>
+          <div class="gallery-caption">
+            <span class="gallery-slide-count" id="gallery-slide-count" aria-live="polite">01 / 02</span>
+            <span id="gallery-caption">A rosy beginning</span>
+          </div>
+          <div class="gallery-controls" role="group" aria-label="Slideshow controls">
+            <button class="gallery-arrow" type="button" data-gallery-previous aria-label="Previous photo">←</button>
+            <div class="gallery-dots" id="gallery-dots" role="group" aria-label="Choose a photo"></div>
+            <button class="gallery-arrow" type="button" data-gallery-next aria-label="Next photo">→</button>
+            <button class="gallery-play" type="button" data-gallery-play aria-label="Pause slideshow" aria-pressed="true">Ⅱ</button>
+          </div>
         </div>
       </section>
 
@@ -219,21 +248,33 @@
         </div>
       </section>
 
-      <section class="closing section-shell">
-        <span class="closing-flourish" aria-hidden="true">✿</span>
-        <p class="eyebrow" data-i18n="footerLine"></p>
-        <p class="closing-names" data-i18n="closingNames"></p>
-        <p class="closing-blessing" data-i18n="footerBlessing"></p>
-        <span class="closing-date">25 · 01 · 2027</span>
-        <div class="closing-elephants" aria-hidden="true">
-          <img class="closing-elephant closing-elephant-left" src="media/reference-elephant-left.webp" alt="">
-          <img class="closing-elephant closing-elephant-right" src="media/reference-elephant-right.webp" alt="">
-        </div>
-      </section>
     </main>
 
     <footer class="site-footer">
-      <span data-i18n="footerNames"></span><span data-i18n="footerLocation"></span><a href="#home" aria-label="Back to top">↑</a>
+      <div class="footer-main">
+        <div class="footer-rsvp">
+          <h2>Kindly RSVP</h2>
+          <p>Let us know if you can join us for our special day!</p>
+          <a class="footer-rsvp-button" href="#rsvp">RSVP now <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="footer-emblem" aria-hidden="true">
+          <img src="media/360_F_1700667284_tElGJryH3HZgY2QPG0NxNnXz8i5R6Kwo.webp" alt="">
+        </div>
+        <div class="footer-love">
+          <p>With love,</p>
+          <p class="footer-couple-names" data-i18n="closingNames"></p>
+          <span class="footer-heart-rule" aria-hidden="true"><i></i> ♥ <i></i></span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-social-marks" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle class="footer-icon-dot" cx="17.5" cy="6.8" r="1"></circle></svg>
+          <svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"></rect><path class="footer-icon-fill" d="m10 8 6 4-6 4z"></path></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.7 13.7L3 21l4.5-1.2A9 9 0 1 0 12 3Z"></path><path d="M9 8.2c.4-.5.8-.4 1.1.1l.8 1.6c.2.4.1.7-.2 1l-.5.6c.7 1.2 1.6 2 2.8 2.6l.6-.7c.3-.3.6-.3 1-.1l1.5.7c.5.2.6.7.3 1.1-.5.8-1.2 1.1-2.1 1-3.1-.5-5.8-3.1-6.2-6.2-.1-.7.3-1.3.9-1.7Z"></path></svg>
+        </div>
+        <p class="footer-date-line">#ShivaniWedsShubham <span>|</span> 25.01.2027</p>
+        <p class="footer-tagline">Two hearts... One forever <span aria-hidden="true">♡</span></p>
+      </div>
     </footer>
     <dialog class="photo-lightbox" id="photo-lightbox" aria-label="Couple portrait viewer">
       <div class="lightbox-frame">
