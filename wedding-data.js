@@ -6,7 +6,7 @@ window.WEDDING = {
     weddingTime: "19:00",
     venue: "Chowdhary Garden",
     address: "Tajganj, Minto Road, Vibhav Nagar, Agra – 282001, Uttar Pradesh",
-    mapsQuery: "Chowdhary Garden, Tajganj, Minto Road, Vibhav Nagar, Agra 282001, Uttar Pradesh"
+    mapsUrl: "https://maps.app.goo.gl/qKreN9M3ehL5mjRc9?g_st=aw"
   },
   families: [
     {

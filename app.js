@@ -9,7 +9,12 @@
   const countdownDate = new Date(`${wedding.couple.date}T${wedding.couple.weddingTime}:00+05:30`);
   let countdownTimer;
   let toastTimer;
-  let palaceEntered = false;
+  let curtainsOpened = false;
+  let autoScrollFrame = 0;
+  let autoScrollLastTime = 0;
+  let autoScrollRequested = false;
+  let autoScrollStopped = false;
+  let previousScrollBehavior = "";
   window.setTimeout(() => loader.classList.add("is-loaded"), reduceMotion ? 300 : 1700);
   const eventImages = {
     lagan: "pic2.png",
@@ -86,7 +91,7 @@
       const venue = event.venue
         ? `<p class="event-meta">${wedding.couple.venue} · ${wedding.couple.address}</p>`
         : `<p class="event-meta">Venue details to follow</p>`;
-      return `<article class="event-card reveal">
+      return `<article class="event-card" aria-roledescription="slide" aria-label="Event ${index + 1} of ${wedding.events.length}: ${eventTitle(event)}">
         <div class="event-visual" aria-hidden="true"><img src="${image}" alt="" loading="lazy" decoding="async"></div>
         <div class="event-content">
           <span class="event-number">0${index + 1} · WEDDING JOURNEY</span>
@@ -101,7 +106,87 @@
     list.querySelectorAll("[data-calendar]").forEach((button) => {
       button.addEventListener("click", () => downloadCalendar(button.dataset.calendar));
     });
-    observeReveals(list);
+  }
+
+  function setupEventsCarousel() {
+    const list = document.getElementById("event-list");
+    const dots = document.getElementById("event-dots");
+    const previousButton = document.querySelector("[data-event-previous]");
+    const nextButton = document.querySelector("[data-event-next]");
+    const slideCount = document.getElementById("event-slide-count");
+    const cards = [...list.querySelectorAll(".event-card")];
+    let activeIndex = 0;
+    let scrollFrame = 0;
+
+    dots.innerHTML = cards.map((card, index) =>
+      `<button class="event-dot" type="button" data-event-slide="${index}" aria-label="Show ${card.getAttribute("aria-label")}" aria-current="${index === activeIndex}"></button>`
+    ).join("");
+
+    function updateActiveCard(index) {
+      activeIndex = index;
+      cards.forEach((card, cardIndex) => {
+        const isActive = cardIndex === activeIndex;
+        card.setAttribute("aria-hidden", String(!isActive));
+        card.toggleAttribute("inert", !isActive);
+      });
+      dots.querySelectorAll("[data-event-slide]").forEach((button, index) => {
+        button.setAttribute("aria-current", String(index === activeIndex));
+      });
+      slideCount.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(cards.length).padStart(2, "0")}`;
+      previousButton.disabled = activeIndex === 0;
+      nextButton.disabled = activeIndex === cards.length - 1;
+    }
+
+    function goToCard(index) {
+      const targetIndex = Math.max(0, Math.min(cards.length - 1, index));
+      const card = cards[targetIndex];
+      const listRect = list.getBoundingClientRect();
+      const cardRect = card.getBoundingClientRect();
+      updateActiveCard(targetIndex);
+      list.scrollTo({
+        left: list.scrollLeft + cardRect.left - listRect.left - (list.clientWidth - card.clientWidth) / 2,
+        behavior: reduceMotion ? "auto" : "smooth"
+      });
+    }
+
+    function updateFromScroll() {
+      const listCenter = list.getBoundingClientRect().left + list.clientWidth / 2;
+      let closestIndex = 0;
+      let closestDistance = Infinity;
+      cards.forEach((card, index) => {
+        const rect = card.getBoundingClientRect();
+        const distance = Math.abs((rect.left + rect.right) / 2 - listCenter);
+        if (distance < closestDistance) {
+          closestDistance = distance;
+          closestIndex = index;
+        }
+      });
+      updateActiveCard(closestIndex);
+    }
+
+    previousButton.addEventListener("click", () => goToCard(activeIndex - 1));
+    nextButton.addEventListener("click", () => goToCard(activeIndex + 1));
+    dots.querySelectorAll("[data-event-slide]").forEach((button) => {
+      button.addEventListener("click", () => goToCard(Number(button.dataset.eventSlide)));
+    });
+    list.addEventListener("scroll", () => {
+      if (scrollFrame) return;
+      scrollFrame = window.requestAnimationFrame(() => {
+        scrollFrame = 0;
+        updateFromScroll();
+      });
+    }, { passive: true });
+    list.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft" && activeIndex > 0) {
+        event.preventDefault();
+        goToCard(activeIndex - 1);
+      } else if (event.key === "ArrowRight" && activeIndex < cards.length - 1) {
+        event.preventDefault();
+        goToCard(activeIndex + 1);
+      }
+    });
+    window.addEventListener("resize", updateFromScroll);
+    updateActiveCard(activeIndex);
   }
 
   const portraitImages = [
@@ -385,9 +470,10 @@
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  function enterPalace() {
-    if (palaceEntered) return;
-    palaceEntered = true;
+  function openCurtains() {
+    if (curtainsOpened) return;
+    curtainsOpened = true;
+    autoScrollRequested = true;
     opening.classList.add("is-entering");
     startWeddingMusic();
     const particles = document.getElementById("opening-particles");
@@ -403,21 +489,59 @@
     }
     window.setTimeout(() => {
       opening.classList.add("is-revealed");
+      startAutoScroll();
     }, reduceMotion ? 80 : 1050);
   }
 
+  function stopAutoScroll() {
+    if (!autoScrollRequested || autoScrollStopped) return;
+    if (autoScrollFrame) window.cancelAnimationFrame(autoScrollFrame);
+    autoScrollFrame = 0;
+    autoScrollStopped = true;
+    document.documentElement.style.scrollBehavior = previousScrollBehavior;
+  }
+
+  function continueAutoScroll(timestamp) {
+    if (!autoScrollLastTime) autoScrollLastTime = timestamp;
+    const elapsed = Math.min(timestamp - autoScrollLastTime, 50);
+    autoScrollLastTime = timestamp;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const nextScroll = Math.min(maxScroll, window.scrollY + elapsed * 0.025);
+    window.scrollTo(0, nextScroll);
+    if (nextScroll >= maxScroll) {
+      stopAutoScroll();
+      return;
+    }
+    autoScrollFrame = window.requestAnimationFrame(continueAutoScroll);
+  }
+
+  function startAutoScroll() {
+    if (reduceMotion || autoScrollStopped) return;
+    previousScrollBehavior = document.documentElement.style.scrollBehavior;
+    document.documentElement.style.scrollBehavior = "auto";
+    autoScrollLastTime = 0;
+    autoScrollFrame = window.requestAnimationFrame(continueAutoScroll);
+  }
+
+  ["wheel", "touchstart", "pointerdown", "keydown"].forEach((eventName) => {
+    window.addEventListener(eventName, stopAutoScroll, { passive: eventName !== "keydown" });
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") stopAutoScroll();
+  });
+
   const startWeddingMusic = setupMusic();
-  document.getElementById("palace-enter").addEventListener("click", enterPalace);
+  document.getElementById("curtain-pull").addEventListener("click", openCurtains);
   document.querySelectorAll("[data-i18n]").forEach((node) => {
     const value = translations[node.dataset.i18n];
     if (typeof value === "string") node.textContent = value;
   });
   document.querySelector(".skip-link").textContent = "Skip to invitation";
   document.querySelector(".venue-address").textContent = wedding.couple.address;
-  document.getElementById("directions-link").href =
-    `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(wedding.couple.mapsQuery)}`;
+  document.getElementById("directions-link").href = wedding.couple.mapsUrl;
   renderFamilies();
   renderEvents();
+  setupEventsCarousel();
   setupGalleryCarousel();
   setupLightbox();
   addParticles();
