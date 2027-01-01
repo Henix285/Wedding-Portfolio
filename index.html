@@ -11,9 +11,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=19">
-    <script src="wedding-data.js?v=3" defer></script>
-    <script src="app.js?v=12" defer></script>
+    <link rel="stylesheet" href="styles.css?v=22">
+    <script src="wedding-data.js?v=4" defer></script>
+    <script src="app.js?v=14" defer></script>
   </head>
   <body>
     <div class="royal-loader" id="royal-loader" aria-label="Loading wedding invitation">
@@ -32,9 +32,11 @@
       <div class="palace-door-stage" id="palace-door-stage">
         <div class="curtain-panel curtain-panel-left" aria-hidden="true"></div>
         <div class="curtain-panel curtain-panel-right" aria-hidden="true"></div>
-        <button class="palace-enter curtain-pull" id="curtain-pull" type="button" aria-label="Pull the rope to open the curtains">
+        <img class="curtain-brand" src="media/shubhvani-wordmark.png" alt="ShubhVani">
+        <button class="palace-enter curtain-pull" id="curtain-pull" type="button" aria-label="Pull the rope to open the curtains" aria-describedby="curtain-wedding-date">
           <span class="curtain-rope" aria-hidden="true"></span>
           <span class="curtain-pull-text">PULL TO REVEAL</span>
+          <time class="curtain-date" id="curtain-wedding-date"></time>
         </button>
       </div>
       <div class="opening-shell">
@@ -235,6 +237,7 @@
       </section>
 
       <section class="rsvp section-shell" id="rsvp">
+        <div class="rsvp-name-groups" id="rsvp-name-groups"></div>
         <div class="rsvp-card rsvp-confirmation reveal">
           <p class="rsvp-venue-label">WEDDING · CHOWDHARY GARDEN</p>
           <p class="rsvp-venue-address">Tajganj, Minto Road, Vibhav Nagar<br>Agra – 282001, Uttar Pradesh</p>

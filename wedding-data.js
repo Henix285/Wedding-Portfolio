@@ -8,6 +8,45 @@ window.WEDDING = {
     address: "Tajganj, Minto Road, Vibhav Nagar, Agra – 282001, Uttar Pradesh",
     mapsUrl: "https://maps.app.goo.gl/qKreN9M3ehL5mjRc9?g_st=aw"
   },
+  rsvpGroups: [
+    {
+      id: "rsvp",
+      title: "R.S.V.P.",
+      names: [
+        "CA Rahul · Dr. Shreya",
+        "Dr. Rohit · Dr. Isha",
+        "Parth (B.Tech)",
+        "Saksham",
+        "Mayank",
+        "Manthan",
+        "Aditya",
+        "Samarth",
+        "L. Ali Gupta Family"
+      ]
+    },
+    {
+      id: "special-request",
+      title: "Special Request",
+      names: [
+        "Neelam · Ashok Gupta",
+        "Surbhi · Rahul Pengoria",
+        "CA Pranjal · Himanshi",
+        "Shivira"
+      ]
+    },
+    {
+      id: "wbcf",
+      title: "W.B.C.F.",
+      names: [
+        "Sushil Gupta",
+        "Ram Mohan Gupta",
+        "Rajendra Gupta",
+        "Manoj Gupta",
+        "Pawan Gupta",
+        "Hemant Gupta"
+      ]
+    }
+  ],
   families: [
     {
       side: "bride",
