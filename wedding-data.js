@@ -21,7 +21,7 @@ window.WEDDING = {
         "Manthan",
         "Aditya",
         "Samarth",
-        "L. Ali Gupta Family"
+        "All Gupta Family"
       ]
     },
     {
