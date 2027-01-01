@@ -12,7 +12,7 @@
   let palaceEntered = false;
   window.setTimeout(() => loader.classList.add("is-loaded"), reduceMotion ? 300 : 1700);
   const eventImages = {
-    lagan: "media/event-mangal-karyakram.png",
+    lagan: "pic2.png",
     wedding: "media/event-barat.png",
     vidai: "media/event-vidai.png"
   };
@@ -25,10 +25,7 @@
     }
     const observer = new IntersectionObserver((entries, currentObserver) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          currentObserver.unobserve(entry.target);
-        }
+        entry.target.classList.toggle("is-visible", entry.isIntersecting);
       });
     }, { threshold: 0.12 });
     nodes.forEach((node) => {
@@ -48,7 +45,7 @@
         <p class="family-names">${family.parents.join(" · ")}</p>
         <div class="family-divider" aria-hidden="true"></div>
         <p class="family-elders">Remembered with love<br>${family.elders.join(" · ")}</p>
-        ${isBride ? `<p class="family-home">Family home · ${family.home}</p>` : ""}
+        ${family.home ? `<p class="family-home">Family home · ${family.home}</p>` : ""}
       </article>`;
     }).join("");
     observeReveals(list);
@@ -112,34 +109,92 @@
     { src: "media/couple-garland-portrait.png", alt: "The couple in traditional wedding clothes and flower garlands", caption: "Garlands and blessings" }
   ];
   let activePortrait = 0;
+  let galleryTimer;
 
-  function showPortrait(index) {
+  function showPortrait(index, direction = 0) {
     activePortrait = (index + portraitImages.length) % portraitImages.length;
     const portrait = portraitImages[activePortrait];
-    const image = document.getElementById("lightbox-image");
-    image.src = portrait.src;
-    image.alt = portrait.alt;
+    const galleryImage = document.getElementById("gallery-image");
+    const galleryPhoto = document.querySelector("[data-gallery-lightbox]");
+    if (direction !== 0) {
+      galleryPhoto.classList.remove("is-sliding-next", "is-sliding-previous");
+      void galleryPhoto.offsetWidth;
+      galleryPhoto.classList.add(direction > 0 ? "is-sliding-next" : "is-sliding-previous");
+    }
+    galleryImage.src = portrait.src;
+    galleryImage.alt = portrait.alt;
+    document.getElementById("gallery-caption").textContent = portrait.caption;
+    document.getElementById("gallery-slide-count").textContent =
+      `${String(activePortrait + 1).padStart(2, "0")} / ${String(portraitImages.length).padStart(2, "0")}`;
+    document.querySelectorAll("[data-gallery-slide]").forEach((button, index) => {
+      button.setAttribute("aria-current", String(index === activePortrait));
+    });
+
+    const lightboxImage = document.getElementById("lightbox-image");
+    lightboxImage.src = portrait.src;
+    lightboxImage.alt = portrait.alt;
     document.getElementById("lightbox-caption").textContent =
       `${String(activePortrait + 1).padStart(2, "0")} · ${portrait.caption}`;
   }
 
-  function setupLightbox() {
-    const lightbox = document.getElementById("photo-lightbox");
-    document.querySelectorAll("[data-lightbox]").forEach((button) => {
+  function setupGalleryCarousel() {
+    const gallery = document.getElementById("gallery-carousel");
+    const dots = document.getElementById("gallery-dots");
+    const playButton = gallery.querySelector("[data-gallery-play]");
+    dots.innerHTML = portraitImages.map((portrait, index) =>
+      `<button class="gallery-dot" type="button" data-gallery-slide="${index}" aria-label="Show photo ${index + 1}: ${portrait.caption}" aria-current="${index === activePortrait}"></button>`
+    ).join("");
+
+    const galleryPhoto = gallery.querySelector("[data-gallery-lightbox]");
+    galleryPhoto.addEventListener("animationend", () => {
+      galleryPhoto.classList.remove("is-sliding-next", "is-sliding-previous");
+    });
+    gallery.querySelector("[data-gallery-previous]").addEventListener("click", () => showPortrait(activePortrait - 1, -1));
+    gallery.querySelector("[data-gallery-next]").addEventListener("click", () => showPortrait(activePortrait + 1, 1));
+    dots.querySelectorAll("[data-gallery-slide]").forEach((button) => {
       button.addEventListener("click", () => {
-        showPortrait(Number(button.dataset.lightbox));
-        lightbox.showModal();
+        const index = Number(button.dataset.gallerySlide);
+        const direction = index === activePortrait ? 0 : index > activePortrait ? 1 : -1;
+        showPortrait(index, direction);
       });
     });
+
+    function updatePlaybackControl() {
+      playButton.setAttribute("aria-pressed", String(!galleryPaused));
+      playButton.setAttribute("aria-label", galleryPaused ? "Play slideshow" : "Pause slideshow");
+      playButton.textContent = galleryPaused ? "▶" : "Ⅱ";
+    }
+
+    let galleryPaused = reduceMotion;
+    playButton.addEventListener("click", () => {
+      galleryPaused = !galleryPaused;
+      updatePlaybackControl();
+    });
+    updatePlaybackControl();
+    galleryTimer = window.setInterval(() => {
+      const lightbox = document.getElementById("photo-lightbox");
+      if (!galleryPaused && document.visibilityState === "visible" && !lightbox.open &&
+        !gallery.matches(":hover") && !gallery.contains(document.activeElement)) {
+        showPortrait(activePortrait + 1, 1);
+      }
+    }, 5500);
+  }
+
+  function setupLightbox() {
+    const lightbox = document.getElementById("photo-lightbox");
+    document.querySelector("[data-gallery-lightbox]").addEventListener("click", () => {
+      showPortrait(activePortrait);
+      lightbox.showModal();
+    });
     document.querySelector(".lightbox-close").addEventListener("click", () => lightbox.close());
-    document.querySelector(".lightbox-previous").addEventListener("click", () => showPortrait(activePortrait - 1));
-    document.querySelector(".lightbox-next").addEventListener("click", () => showPortrait(activePortrait + 1));
+    document.querySelector(".lightbox-previous").addEventListener("click", () => showPortrait(activePortrait - 1, -1));
+    document.querySelector(".lightbox-next").addEventListener("click", () => showPortrait(activePortrait + 1, 1));
     lightbox.addEventListener("click", (event) => {
       if (event.target === lightbox) lightbox.close();
     });
     lightbox.addEventListener("keydown", (event) => {
-      if (event.key === "ArrowLeft") showPortrait(activePortrait - 1);
-      if (event.key === "ArrowRight") showPortrait(activePortrait + 1);
+      if (event.key === "ArrowLeft") showPortrait(activePortrait - 1, -1);
+      if (event.key === "ArrowRight") showPortrait(activePortrait + 1, 1);
     });
   }
 
@@ -204,6 +259,23 @@
       container.appendChild(petal);
     }
 
+  }
+
+  function addCountdownFlowers() {
+    if (reduceMotion) return;
+    const container = document.getElementById("countdown-flower-burst");
+    const flowers = ["✿", "❀", "✽", "✾", "❁"];
+    for (let index = 0; index < 36; index += 1) {
+      const flower = document.createElement("span");
+      flower.className = "countdown-flower";
+      flower.textContent = flowers[index % flowers.length];
+      flower.style.setProperty("--flower-x", `${Math.round(Math.random() * 100 - 50)}vw`);
+      flower.style.setProperty("--flower-y", `${Math.round(Math.random() * 90 - 45)}vh`);
+      flower.style.setProperty("--flower-size", `${14 + (index % 4) * 4}px`);
+      flower.style.setProperty("--flower-delay", `${(index % 8) * 0.025}s`);
+      flower.style.setProperty("--flower-rotation", `${Math.round(Math.random() * 540 - 270)}deg`);
+      container.appendChild(flower);
+    }
   }
 
   function addPalacePetals() {
@@ -346,9 +418,11 @@
     `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(wedding.couple.mapsQuery)}`;
   renderFamilies();
   renderEvents();
+  setupGalleryCarousel();
   setupLightbox();
   addParticles();
   addGlobalPetals();
+  addCountdownFlowers();
   addPalacePetals();
   updateCountdown();
   countdownTimer = window.setInterval(updateCountdown, 1000);
@@ -401,5 +475,6 @@
   window.addEventListener("pagehide", () => {
     document.getElementById("wedding-audio").pause();
     window.clearInterval(countdownTimer);
+    window.clearInterval(galleryTimer);
   }, { once: true });
 })();

@@ -18,7 +18,8 @@ window.WEDDING = {
     {
       side: "groom",
       parents: ["Shri Omprakash Gupta", "Smt. Rajkumari Gupta"],
-      elders: ["Late Smt. Maina Bai", "Late Shri Raghunandan Gupta Ji"]
+      elders: ["Late Smt. Maina Bai", "Late Shri Raghunandan Gupta Ji"],
+      home: "R/o Dholpur, Rajasthan"
     }
   ],
   events: [
