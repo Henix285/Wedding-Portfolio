@@ -56,6 +56,24 @@
     observeReveals(list);
   }
 
+  function renderRsvpGroups() {
+    const container = document.getElementById("rsvp-name-groups");
+    container.innerHTML = wedding.rsvpGroups.map((group) => {
+      const visibleNames = group.names.slice(0, 3);
+      const additionalNames = group.names.slice(3);
+      const renderNames = (names) => names.map((name) => `<li>${name}</li>`).join("");
+      return `<section class="rsvp-name-card reveal" aria-labelledby="rsvp-group-${group.id}">
+        <h3 id="rsvp-group-${group.id}">${group.title}</h3>
+        <ul class="rsvp-name-list">${renderNames(visibleNames)}</ul>
+        ${additionalNames.length ? `<details class="rsvp-name-more">
+          <summary><span class="rsvp-read-more">Read more</span><span class="rsvp-read-less">Read less</span><span class="rsvp-read-icon" aria-hidden="true">⌄</span></summary>
+          <ul class="rsvp-name-list">${renderNames(additionalNames)}</ul>
+        </details>` : ""}
+      </section>`;
+    }).join("");
+    observeReveals(container);
+  }
+
   function formatDate(dateString, options = { weekday: "long", day: "numeric", month: "long", year: "numeric" }) {
     return new Intl.DateTimeFormat("en-GB", {
       ...options,
@@ -539,6 +557,21 @@
   document.querySelector(".skip-link").textContent = "Skip to invitation";
   document.querySelector(".venue-address").textContent = wedding.couple.address;
   document.getElementById("directions-link").href = wedding.couple.mapsUrl;
+  const curtainDateTime = new Date(`${wedding.couple.date}T${wedding.couple.weddingTime}:00+05:30`);
+  const curtainWeddingDate = document.getElementById("curtain-wedding-date");
+  curtainWeddingDate.dateTime = `${wedding.couple.date}T${wedding.couple.weddingTime}:00+05:30`;
+  curtainWeddingDate.textContent = `${new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Asia/Kolkata"
+  }).format(curtainDateTime).toUpperCase()} · ${new Intl.DateTimeFormat("en-US", {
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+    timeZone: "Asia/Kolkata"
+  }).format(curtainDateTime)} IST`;
+  renderRsvpGroups();
   renderFamilies();
   renderEvents();
   setupEventsCarousel();
