@@ -11,9 +11,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=17">
-    <script src="wedding-data.js?v=2" defer></script>
-    <script src="app.js?v=9" defer></script>
+    <link rel="stylesheet" href="styles.css?v=19">
+    <script src="wedding-data.js?v=3" defer></script>
+    <script src="app.js?v=12" defer></script>
   </head>
   <body>
     <div class="royal-loader" id="royal-loader" aria-label="Loading wedding invitation">
@@ -30,21 +30,12 @@
       <div class="opening-particles" id="opening-particles" aria-hidden="true"></div>
       <div class="palace-petals" id="palace-petals" aria-hidden="true"></div>
       <div class="palace-door-stage" id="palace-door-stage">
-        <div class="palace-glow" aria-hidden="true"></div>
-        <div class="palace-bells" aria-hidden="true"><span></span><span></span><span></span></div>
-        <img class="palace-ganesha" src="media/ganesh-new-cropped.png" alt="" aria-hidden="true">
-        <p class="palace-blessing" lang="hi">॥ श्री गणेशाय नमः ॥</p>
-        <p class="palace-overline">THE WEDDING CELEBRATION OF</p>
-        <div class="palace-logo-stage" aria-hidden="true">
-          <img class="palace-logo" src="media/monogram-black.png" alt="">
-        </div>
-        <div class="palace-diyas" aria-hidden="true"><span></span><span></span></div>
-        <h1 class="palace-names">SHIVANI <i>&</i> SHUBHAM</h1>
-        <p class="palace-date">25 JANUARY 2027 · AGRA</p>
-        <button class="palace-enter" id="palace-enter" type="button">
-          <span>ENTER THE CELEBRATION</span><span aria-hidden="true">→</span>
+        <div class="curtain-panel curtain-panel-left" aria-hidden="true"></div>
+        <div class="curtain-panel curtain-panel-right" aria-hidden="true"></div>
+        <button class="palace-enter curtain-pull" id="curtain-pull" type="button" aria-label="Pull the rope to open the curtains">
+          <span class="curtain-rope" aria-hidden="true"></span>
+          <span class="curtain-pull-text">PULL TO REVEAL</span>
         </button>
-        <p class="palace-hindi" lang="hi">आप सादर आमंत्रित हैं</p>
       </div>
       <div class="opening-shell">
         <p class="opening-overline">YOU ARE CORDIALLY INVITED</p>
@@ -187,7 +178,15 @@
           <h2>Wedding celebrations</h2>
           <span class="heading-flourish" aria-hidden="true">✦　❧　✦</span>
         </div>
-        <div class="event-list" id="event-list"></div>
+        <div class="event-carousel reveal" id="event-carousel" role="region" aria-roledescription="carousel" aria-label="Wedding celebrations">
+          <div class="event-list" id="event-list" tabindex="0" aria-label="Wedding celebration cards"></div>
+          <div class="event-controls" role="group" aria-label="Wedding celebration controls">
+            <button class="event-arrow" type="button" data-event-previous aria-label="Previous event">←</button>
+            <div class="event-dots" id="event-dots" role="group" aria-label="Choose a wedding event"></div>
+            <span class="event-slide-count" id="event-slide-count" aria-live="polite">01 / 03</span>
+            <button class="event-arrow" type="button" data-event-next aria-label="Next event">→</button>
+          </div>
+        </div>
       </section>
 
       <section class="venue section-shell" id="venue">
